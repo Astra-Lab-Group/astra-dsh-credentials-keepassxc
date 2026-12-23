@@ -8,9 +8,9 @@ importers:
 
   .:
     dependencies:
-      '@astra-lab-group/astra-dsh-credential-vault':
-        specifier: file:../astra-dsh-credential-vault
-        version: file:../astra-dsh-credential-vault
+      '@astra-lab-group/astra-dsh-vault':
+        specifier: file:../astra-dsh-vault
+        version: file:../astra-dsh-vault(@deepseek-ai/cordis@4.2.1)
     devDependencies:
       '@types/node':
         specifier: ^24.0.0
@@ -24,8 +24,25 @@ importers:
 
 packages:
 
-  '@astra-lab-group/astra-dsh-credential-vault@file:../astra-dsh-credential-vault':
-    resolution: {directory: ../astra-dsh-credential-vault, type: directory}
+  '@astra-lab-group/astra-dsh-vault@file:../astra-dsh-vault':
+    resolution: {directory: ../astra-dsh-vault, type: directory}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.1.0
+
+  '@deepseek-ai/cordis@4.2.1':
+    resolution: {integrity: sha512-Rjk4v00CUpqyKhH9jdvK+Y8nPLQs249EiCz363d+rApBuGsPGTreV6zP3UAsS+7D2MAmwhT4S6kk20S2Pv8Irw==}
+    hasBin: true
+    peerDependencies:
+      '@deepseek-ai/cordis-plugin-include': ~1.2.1
+      '@deepseek-ai/cordis-plugin-loader': ~1.2.1
+    peerDependenciesMeta:
+      '@deepseek-ai/cordis-plugin-include':
+        optional: true
+      '@deepseek-ai/cordis-plugin-loader':
+        optional: true
+
+  '@deepseek-ai/cosmokit@1.10.1':
+    resolution: {integrity: sha512-Bt+qKeTm3T+07KAgycJ4CovtSOBeb3XVxqDGa6tKj/UR7qaw2qFeXvGEzdfziQ2pBNSEO21myoREMI6Yy4XyxA==}
 
   '@esbuild/aix-ppc64@0.28.2':
     resolution: {integrity: sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ==}
@@ -329,6 +346,9 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@standard-schema/spec@1.1.0':
+    resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
+
   '@types/chai@5.2.3':
     resolution: {integrity: sha512-Mw558oeA9fFbv65/y4mHtXDs9bPnFMZAL/jxdPFUpOHHIXX91mcgEHbS5Lahr+pwZFR8A7GQleRWeI6cGFC2UA==}
 
@@ -597,7 +617,16 @@ packages:
 
 snapshots:
 
-  '@astra-lab-group/astra-dsh-credential-vault@file:../astra-dsh-credential-vault': {}
+  '@astra-lab-group/astra-dsh-vault@file:../astra-dsh-vault(@deepseek-ai/cordis@4.2.1)':
+    dependencies:
+      '@deepseek-ai/cordis': 4.2.1
+
+  '@deepseek-ai/cordis@4.2.1':
+    dependencies:
+      '@deepseek-ai/cosmokit': 1.10.1
+      '@standard-schema/spec': 1.1.0
+
+  '@deepseek-ai/cosmokit@1.10.1': {}
 
   '@esbuild/aix-ppc64@0.28.2':
     optional: true
@@ -756,6 +785,8 @@ snapshots:
 
   '@rollup/rollup-win32-x64-msvc@4.71.1':
     optional: true
+
+  '@standard-schema/spec@1.1.0': {}
 
   '@types/chai@5.2.3':
     dependencies:

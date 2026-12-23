@@ -25,7 +25,7 @@ import type {
   VaultCapabilities,
   VaultDescription,
   VaultOptions,
-} from '@astra-lab-group/astra-dsh-credential-vault'
+} from '@astra-lab-group/astra-dsh-vault'
 
 const exec = promisify(execFile)
 
@@ -43,13 +43,13 @@ export interface KeepassxcOptions {
 
 /** What this backend can serve — verified against keepassxc-cli 2.7.12. */
 export const keepassxcCapabilities = {
+  operations: ['read', 'list'],
   attributes: true,
   usernamePassword: true,
   attachments: true,
   totp: true,
   passkey: false,
   bulkList: true,
-  writable: false,
 } as const
 
 /** The kinds a reference's `field` spec may name. */
@@ -157,6 +157,18 @@ export class KeepassxcVaultBackend implements VaultBackend {
   async describe(ref: string): Promise<{ configured: boolean; source?: string | undefined; writable: boolean }> {
     const configured = (await this.resolve(ref)) !== undefined
     return { configured, source: configured ? 'keepassxc' : undefined, writable: false }
+  }
+
+  /** Enumerate entry titles under the configured group. */
+  async list(): Promise<readonly string[]> {
+    try {
+      const out = await this.run(['ls', '-q', this.database, `${this.group}/`])
+      return out.split(/\r?\n/).map(line => line.trim()).filter(line => line !== '')
+    } catch {
+      // An unreadable database reads as an empty listing, never as a crash:
+      // the hub treats "no entries" the same as "no store".
+      return []
+    }
   }
 
   async close(): Promise<void> {

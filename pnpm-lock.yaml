@@ -7,6 +7,10 @@ settings:
 importers:
 
   .:
+    dependencies:
+      '@astra-lab-group/astra-dsh-credential-vault':
+        specifier: file:../astra-dsh-credential-vault
+        version: file:../astra-dsh-credential-vault
     devDependencies:
       '@types/node':
         specifier: ^24.0.0
@@ -19,6 +23,9 @@ importers:
         version: 3.2.4(@types/node@24.19.5)
 
 packages:
+
+  '@astra-lab-group/astra-dsh-credential-vault@file:../astra-dsh-credential-vault':
+    resolution: {directory: ../astra-dsh-credential-vault, type: directory}
 
   '@esbuild/aix-ppc64@0.28.2':
     resolution: {integrity: sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ==}
@@ -589,6 +596,8 @@ packages:
     hasBin: true
 
 snapshots:
+
+  '@astra-lab-group/astra-dsh-credential-vault@file:../astra-dsh-credential-vault': {}
 
   '@esbuild/aix-ppc64@0.28.2':
     optional: true

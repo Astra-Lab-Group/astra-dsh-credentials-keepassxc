@@ -121,6 +121,12 @@ jobs:
         # A pre-release never claims latest, and the tag decision lives in one
         # place so a manual publish and the workflow cannot disagree.
         #
+        # `npm publish` rather than `pnpm publish`: pnpm builds the OIDC token
+        # exchange URL from the raw package name, so a scoped name's `/` splits
+        # the path and the registry answers 404. npm escapes the name
+        # (`npm-package-arg`'s `escapedName`) and the exchange succeeds. The
+        # tarball was already packed above, so what is uploaded is that file.
+        #
         # The git check is off because the checkout is a detached tag, not a
         # branch: there is no branch for the check to approve, and the tag was
         # already refused in the verify job if it disagreed with the code.
@@ -131,6 +137,7 @@ jobs:
               *-*) tag=next ;;
               *)   tag=latest ;;
             esac
-            echo "publishing $version with dist-tag $tag"
-            pnpm publish --access public --tag "$tag" --no-git-checks
+            tarball=$(ls dist/npm/*.tgz)
+            echo "publishing $version with dist-tag $tag from $tarball"
+            npm publish "$tarball" --access public --tag "$tag" --ignore-scripts --loglevel verbose
           '

@@ -1,7 +1,7 @@
 {
-  "name": "astra-dsh-credentials-keepassxc",
-  "description": "KeePassXC vault backend for astra-dsh-credentials",
-  "version": "0.1.0-alpha.2",
+  "name": "@astra-lab-group/astra-dsh-vault-keepassxc",
+  "description": "The KeePassXC vault backend for astra-dsh-vault: what astra-dsh-vault-keepassxc registers under the name keepassxc",
+  "version": "0.1.0-alpha.7",
   "type": "module",
   "main": "lib/index.js",
   "types": "lib/types/index.d.ts",
@@ -21,12 +21,12 @@
   "license": "AGPL-3.0-or-later",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Astra-Lab-Group/astra-dsh-credentials-keepassxc.git"
+    "url": "git+https://github.com/Astra-Lab-Group/astra-dsh-vault-keepassxc.git"
   },
   "bugs": {
-    "url": "https://github.com/Astra-Lab-Group/astra-dsh-credentials-keepassxc/issues"
+    "url": "https://github.com/Astra-Lab-Group/astra-dsh-vault-keepassxc/issues"
   },
-  "homepage": "https://github.com/Astra-Lab-Group/astra-dsh-credentials-keepassxc#readme",
+  "homepage": "https://github.com/Astra-Lab-Group/astra-dsh-vault-keepassxc#readme",
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
@@ -40,5 +40,8 @@
     "@types/node": "^24.0.0",
     "typescript": "5.9.3",
     "vitest": "3.2.4"
+  },
+  "dependencies": {
+    "@astra-lab-group/astra-dsh-vault": "0.1.0-alpha.1"
   }
 }

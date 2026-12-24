@@ -1,7 +1,7 @@
 {
   "name": "@astra-lab-group/astra-dsh-vault-keepassxc",
   "description": "The KeePassXC vault backend for astra-dsh-vault: what astra-dsh-vault-keepassxc registers under the name keepassxc",
-  "version": "0.1.0-alpha.2",
+  "version": "0.1.0-alpha.3",
   "type": "module",
   "main": "lib/index.js",
   "types": "lib/types/index.d.ts",

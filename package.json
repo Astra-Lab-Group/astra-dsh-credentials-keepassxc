@@ -42,6 +42,6 @@
     "vitest": "3.2.4"
   },
   "dependencies": {
-    "@astra-lab-group/astra-dsh-vault": "file:../astra-dsh-vault"
+    "@astra-lab-group/astra-dsh-vault": "0.1.0-alpha.1"
   }
 }

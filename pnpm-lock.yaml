@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@astra-lab-group/astra-dsh-vault':
-        specifier: file:../astra-dsh-vault
-        version: file:../astra-dsh-vault(@deepseek-ai/cordis@4.2.1)
+        specifier: 0.1.0-alpha.1
+        version: 0.1.0-alpha.1(@deepseek-ai/cordis@4.2.1)
     devDependencies:
       '@types/node':
         specifier: ^24.0.0
@@ -24,8 +24,8 @@ importers:
 
 packages:
 
-  '@astra-lab-group/astra-dsh-vault@file:../astra-dsh-vault':
-    resolution: {directory: ../astra-dsh-vault, type: directory}
+  '@astra-lab-group/astra-dsh-vault@0.1.0-alpha.1':
+    resolution: {integrity: sha512-E4WlHCVfowuNoL/HVMSEzT383mIYr+QQsONekTfL3sszViV+tqiH0abXHufUY5wHmHpx4sleyeqJmmJ05c7Z7w==}
     peerDependencies:
       '@deepseek-ai/cordis': ^4.1.0
 
@@ -617,7 +617,7 @@ packages:
 
 snapshots:
 
-  '@astra-lab-group/astra-dsh-vault@file:../astra-dsh-vault(@deepseek-ai/cordis@4.2.1)':
+  '@astra-lab-group/astra-dsh-vault@0.1.0-alpha.1(@deepseek-ai/cordis@4.2.1)':
     dependencies:
       '@deepseek-ai/cordis': 4.2.1
 

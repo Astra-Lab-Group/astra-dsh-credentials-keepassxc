@@ -139,5 +139,5 @@ jobs:
             esac
             tarball=$(ls dist/npm/*.tgz)
             echo "publishing $version with dist-tag $tag from $tarball"
-            npm publish "$tarball" --access public --tag "$tag" --ignore-scripts
+            npm publish "$tarball" --access public --tag "$tag" --ignore-scripts --loglevel verbose
           '
